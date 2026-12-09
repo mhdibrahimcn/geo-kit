@@ -60,21 +60,35 @@
       <li id="s2"><span>Come back here and unlock the link</span>
         <button id="unlock" disabled>Unlock</button></li>
     </ol>
-    <div id="repo">Here it is: <a href="https://github.com/Caesarscales/Geography-Map-Style-Animations" target="_blank" rel="noopener">github.com/Caesarscales/Geography-Map-Style-Animations</a></div>
+    <p id="hint" style="color:var(--mute);font-size:14px;margin:12px 0 0">Unlock opens after you've been on the X profile for a few seconds.</p>
+    <div id="repo"></div>
   </section>
 
   <footer>Geo Kit was created by Caesar (<a href="https://x.com/caesarscales" target="_blank" rel="noopener">@caesarscales</a>), MIT licence. Shorts on this page made with it by @IbrahimPbvr.</footer>
 </main>
 <script>
-  const K = "geo-kit-unlocked", s1 = document.getElementById("s1"), s2 = document.getElementById("s2"),
-        btn = document.getElementById("unlock"), repo = document.getElementById("repo");
-  function reveal() { s1.classList.add("done"); s2.classList.add("done"); btn.disabled = true; btn.textContent = "Unlocked"; repo.style.display = "block"; localStorage.setItem(K, "1"); }
+  const K = "geo-kit-unlocked-v2", R = "aHR0cHM6Ly9naXRodWIuY29tL0NhZXNhcnNjYWxlcy9HZW9ncmFwaHktTWFwLVN0eWxlLUFuaW1hdGlvbnM=",
+        s1 = document.getElementById("s1"), s2 = document.getElementById("s2"),
+        btn = document.getElementById("unlock"), repo = document.getElementById("repo"), hint = document.getElementById("hint");
+  let clicked = false, leftAt = 0, away = 0;
+  function reveal() {
+    const u = atob(R);
+    s1.classList.add("done"); s2.classList.add("done"); btn.disabled = true; btn.textContent = "Unlocked"; hint.style.display = "none";
+    repo.innerHTML = 'Here it is: <a target="_blank" rel="noopener"></a>';
+    const a = repo.querySelector("a"); a.href = u; a.textContent = u.replace("https://", "");
+    repo.style.display = "block"; localStorage.setItem(K, "1");
+  }
   if (localStorage.getItem(K)) reveal();
-  document.getElementById("follow").addEventListener("click", () => {
-    s1.classList.add("done");
-    setTimeout(() => { btn.disabled = false; }, 4000);
+  document.getElementById("follow").addEventListener("click", () => { clicked = true; hint.textContent = "Follow on X, then come back to this tab."; });
+  // Unlock only after the visitor actually went to the X tab and stayed there 6 s+.
+  document.addEventListener("visibilitychange", () => {
+    if (!clicked) return;
+    if (document.hidden) { leftAt = Date.now(); return; }
+    if (leftAt) away += Date.now() - leftAt; leftAt = 0;
+    if (away >= 6000) { s1.classList.add("done"); btn.disabled = false; hint.textContent = "Thanks for the follow! Tap Unlock."; }
+    else hint.textContent = "Looks like you came back too fast. Tap Follow on X and follow the profile first.";
   });
-  btn.addEventListener("click", reveal);
+  btn.addEventListener("click", () => { if (!btn.disabled) reveal(); });
 </script>
 </body>
 </html>
