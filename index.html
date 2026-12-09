@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geo Kit: map-style geography Shorts, made with Claude</title>
+<meta name="description" content="The open-source kit behind our map-animation geography Shorts. Follow on X to unlock the GitHub repo.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Geo Kit: map-style geography Shorts, made with Claude">
+<meta property="og:description" content="7 Shorts, one kit. Follow on X to unlock the GitHub repo.">
+<meta property="og:image" content="https://mhdibrahimcn.github.io/geo-kit/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Geo Kit: map-style geography Shorts, made with Claude">
+<meta name="twitter:description" content="7 Shorts, one kit. Follow on X to unlock the GitHub repo.">
+<meta name="twitter:image" content="https://mhdibrahimcn.github.io/geo-kit/og.jpg">
+<style>
+  :root { --bg:#0d1117; --fg:#e8e6e1; --mute:#9a978f; --line:#2a2f36; --acc:#f2c14e; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:880px; margin:0 auto; padding:48px 20px 64px; }
+  h1 { font-size:clamp(28px,5vw,44px); line-height:1.1; margin:0 0 12px; letter-spacing:-.01em; }
+  p.lede { color:var(--mute); margin:0 0 28px; max-width:620px; }
+  video { width:100%; border-radius:10px; border:1px solid var(--line); background:#000; display:block; }
+  .stats { display:flex; gap:28px; flex-wrap:wrap; margin:20px 0 40px; color:var(--mute); font-size:14px; }
+  .stats b { color:var(--fg); font-size:20px; display:block; }
+  .gate { border:1px solid var(--line); border-radius:10px; padding:24px; }
+  .gate h2 { margin:0 0 16px; font-size:20px; }
+  ol { margin:0; padding:0; list-style:none; counter-reset:s; }
+  ol li { counter-increment:s; display:flex; gap:14px; align-items:center; padding:12px 0; border-top:1px solid var(--line); }
+  ol li:first-child { border-top:0; }
+  ol li::before { content:counter(s); width:28px; height:28px; flex:none; border-radius:50%; border:1px solid var(--line); display:grid; place-items:center; font-size:13px; color:var(--mute); }
+  ol li.done::before { content:"✓"; background:var(--acc); color:#111; border-color:var(--acc); }
+  ol li span { flex:1; }
+  a.btn, button { font:inherit; font-weight:600; padding:9px 16px; border-radius:8px; border:0; cursor:pointer; text-decoration:none; background:var(--fg); color:#111; white-space:nowrap; }
+  button:disabled { opacity:.35; cursor:not-allowed; }
+  #repo { display:none; margin-top:18px; padding:16px; border-radius:8px; background:#161b22; border:1px solid var(--acc); }
+  #repo a { color:var(--acc); word-break:break-all; font-weight:600; }
+  footer { margin-top:40px; color:var(--mute); font-size:13px; }
+  footer a { color:var(--fg); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Map-style geography Shorts, made by an open-source kit</h1>
+  <p class="lede">Every Short below came out of one repo: a map engine, chibi characters, sound effects and a beat list. You tell Claude a topic, approve the script, and it renders, mixes and checks the video.</p>
+
+  <video src="demo.mp4" poster="poster.jpg" controls muted autoplay loop playsinline></video>
+
+  <div class="stats">
+    <div><b>7</b>Shorts published</div>
+    <div><b>2.8K</b>views on the top one</div>
+    <div><b>1080×1920</b>ready for Shorts, Reels, TikTok</div>
+  </div>
+
+  <section class="gate">
+    <h2>Get the GitHub repo</h2>
+    <ol>
+      <li id="s1"><span>Follow <b>@IbrahimPbvr</b> on X</span>
+        <a class="btn" id="follow" href="https://x.com/intent/follow?screen_name=IbrahimPbvr" target="_blank" rel="noopener">Follow on X</a></li>
+      <li id="s2"><span>Come back here and unlock the link</span>
+        <button id="unlock" disabled>Unlock</button></li>
+    </ol>
+    <div id="repo">Here it is: <a href="https://github.com/Caesarscales/Geography-Map-Style-Animations" target="_blank" rel="noopener">github.com/Caesarscales/Geography-Map-Style-Animations</a></div>
+  </section>
+
+  <footer>Geo Kit was created by Caesar (<a href="https://x.com/caesarscales" target="_blank" rel="noopener">@caesarscales</a>), MIT licence. Shorts on this page made with it by @IbrahimPbvr.</footer>
+</main>
+<script>
+  const K = "geo-kit-unlocked", s1 = document.getElementById("s1"), s2 = document.getElementById("s2"),
+        btn = document.getElementById("unlock"), repo = document.getElementById("repo");
+  function reveal() { s1.classList.add("done"); s2.classList.add("done"); btn.disabled = true; btn.textContent = "Unlocked"; repo.style.display = "block"; localStorage.setItem(K, "1"); }
+  if (localStorage.getItem(K)) reveal();
+  document.getElementById("follow").addEventListener("click", () => {
+    s1.classList.add("done");
+    setTimeout(() => { btn.disabled = false; }, 4000);
+  });
+  btn.addEventListener("click", reveal);
+</script>
+</body>
+</html>
